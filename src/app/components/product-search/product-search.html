@@ -1,0 +1,10 @@
+<p>product-search works!</p>
+<h3>Product Search </h3>
+<label for="search">Search Products:</label>
+<input type="text" id="search" [(ngModel)]="userQuery" placeholder="Enter product name">
+<button (click)="searchProduct()" >Search</button>
+<ul>
+  <li *ngFor="let product of products | filter:searchText:'name'">
+    {{ product.name }} - {{ product.price | currency }} ({{ product.category }})
+  </li>
+</ul>

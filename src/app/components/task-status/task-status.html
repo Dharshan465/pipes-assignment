@@ -1,0 +1,14 @@
+<div class="card">
+  <h3>Task Status</h3>
+  <div *ngFor="let task of tasks"
+       class="task-item"
+       [ngClass]="{
+         'status-pending': task.status === 0,
+         'status-in-progress': task.status === 1,
+         'status-completed': task.status === 2
+         
+       }">
+    <span class="task-title">{{ task.title }}</span>
+    <span class="task-badge">{{ task.status | status }}</span>
+  </div>
+</div>

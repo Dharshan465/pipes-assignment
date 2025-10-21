@@ -1,0 +1,52 @@
+.card {
+  padding: 20px;
+  margin: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  max-width: 350px;
+  display: inline-block;
+  vertical-align: top;
+  text-align: left;
+}
+.card h3 { color: #0056b3; margin-top: 0; text-align: center; }
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  font-weight: bold;
+  border: 1px solid transparent; /* default border */
+}
+.task-title { flex-grow: 1; }
+.task-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  color: white;
+}
+.status-pending {
+  background-color: #ffe0e0;
+  border-color: #dc3545;
+}
+.status-pending .task-badge {
+  background-color: #dc3545; /* Red */
+}
+.status-in-progress {
+  background-color: #fff3e0;
+  border-color: #ffc107;
+}
+.status-in-progress .task-badge {
+  background-color: #ffc107; /* Orange */
+}
+.status-completed {
+  background-color: #e0ffe0;
+  border-color: #28a745;
+}
+.status-completed .task-badge {
+  background-color: #28a745; /* Green */
+}
+

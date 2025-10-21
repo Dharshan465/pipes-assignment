@@ -1,0 +1,7 @@
+<div class="card">
+  <h3>Live News Feed</h3>
+  <p *ngIf="!(newsFeed$ | async)" class="loading-message">Loading latest headlines...</p>
+  <ul *ngIf="newsFeed$ | async as newsItems" class="news-list">
+    <li *ngFor="let news of newsItems">{{ news }}</li>
+  </ul>
+</div>

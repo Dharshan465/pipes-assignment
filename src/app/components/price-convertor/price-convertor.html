@@ -1,0 +1,20 @@
+<p>price-convertor works!</p>
+<div class="card">
+  <h3>Product Price Converter</h3>
+  <p>Product: <strong>{{ product.name }}</strong></p>
+  <p>Base Price: <strong>₹{{ product.basePrice }}</strong></p>
+
+  <label for="target-currency">Convert to:</label>
+  <select id="target-currency" [(ngModel)]="selectedTargetCurrency">
+    <option value="INR">Indian Rupee (INR)</option>
+    <option value="USD">US Dollar (USD)</option>
+    <option value="EUR">Euro (EUR)</option>
+  </select>
+
+  <p class="converted-price">
+    Converted Price:
+    <strong>
+      {{ product.basePrice | convertCurrency:conversionRates[selectedTargetCurrency].rate | currency:selectedTargetCurrency:'symbol':'1.2-2' }}
+    </strong>
+  </p>
+</div>

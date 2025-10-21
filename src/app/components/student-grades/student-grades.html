@@ -1,0 +1,25 @@
+<div class="card">
+  <h3>Student Grades</h3>
+  <label for="grade-type">Display Grades As:</label>
+  <select id="grade-type" [(ngModel)]="gradeDisplayType">
+    <option value="letters">Letters (A, B, C, Fail)</option>
+    <option value="emojis">Emojis (🥳, 😊, 😐, 😢)</option>
+  </select>
+
+  <table class="grades-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Marks</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td>{{ student.name }}</td>
+        <td>{{ student.marks }}</td>
+        <td>{{ student.marks | grade:gradeDisplayType }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

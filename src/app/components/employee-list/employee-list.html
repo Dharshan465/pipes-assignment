@@ -1,0 +1,14 @@
+<p>employee-list works!</p>
+
+<h3>Angular Pipes</h3>
+<p> {{ name | uppercase }}</p>
+<p> {{ joinDate | date:'dd-MMM-yyyy' }}</p>
+Select Currency
+<select [(ngModel)]="selectedCurrency">
+    <option>INR</option>
+    <option>USD</option>
+    <option>EUR</option>
+</select>
+
+<p> {{ salary | currency:selectedCurrency }}</p>
+<p> {{ department | slice:0:3 }}</p>

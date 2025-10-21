@@ -1,0 +1,56 @@
+<div class="card dashboard-card">
+  <h3>Pipe Integration Dashboard</h3>
+
+  <div class="dashboard-section">
+    <h4>Employee Summary</h4>
+    <p>Name: <strong>{{ employee.name | uppercase }}</strong></p>
+    <p>Join Date: <strong>{{ employee.joinDate | date:'fullDate' }}</strong></p>
+    <p>
+      Salary ({{ employeeCurrency }}):
+      <strong>{{ employee.salary | convertCurrency:conversionRates[employeeCurrency].rate | currency:employeeCurrency:'symbol':'1.2-2' }}</strong>
+    </p>
+    <p>Department: <strong>{{ employee.department | slice:0:3 }}...</strong></p>
+  </div>
+
+  <div class="dashboard-section">
+    <h4>Product Catalog</h4>
+    <input type="text" [(ngModel)]="productSearchTerm" placeholder="Search products..." class="search-input" />
+    <label for="product-currency-select">Convert Prices to:</label>
+    <select id="product-currency-select" [(ngModel)]="productTargetCurrency">
+      <option value="INR">INR</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <ul class="product-list">
+      <li *ngFor="let product of products | filter:productSearchTerm:'name'">
+        {{ product.name }} -
+        <strong>
+          {{ product.basePrice | convertCurrency:conversionRates[productTargetCurrency].rate | currency:productTargetCurrency:'symbol':'1.2-2' }}
+        </strong>
+      </li>
+      <li *ngIf="(products | filter:productSearchTerm:'name').length === 0">No matching products.</li>
+    </ul>
+  </div>
+
+  <div class="dashboard-section">
+    <h4>Task Overview</h4>
+    <div *ngFor="let task of tasks"
+         class="task-item"
+         [ngClass]="{
+           'status-pending': task.status === 0,
+           'status-in-progress': task.status === 1,
+           'status-completed': task.status === 2
+         }">
+      <span class="task-title">{{ task.title }}</span>
+      <span class="task-badge">{{ task.status | status }}</span>
+    </div>
+  </div>
+
+  <div class="dashboard-section">
+    <h4>Latest News</h4>
+    <p *ngIf="!(newsFeed$ | async)" class="loading-message">Loading news...</p>
+    <ul *ngIf="newsFeed$ | async as newsItems" class="news-list">
+      <li *ngFor="let news of newsItems">{{ news }}</li>
+    </ul>
+  </div>
+</div>

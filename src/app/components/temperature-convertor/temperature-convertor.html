@@ -1,0 +1,17 @@
+<div class="card">
+  <h3>Temperature Converter</h3>
+  <p>Base Temperature: <strong>{{ temperatureC }} °C</strong></p>
+
+  <label for="convert-to">Convert to:</label>
+  <select id="convert-to" [(ngModel)]="convertTo">
+    <option value="C">Celsius</option>
+    <option value="F">Fahrenheit</option>
+  </select>
+
+  <p class="converted-temp">
+    Converted Temperature:
+    <strong>
+      {{ temperatureC | temperatureConvert:convertTo | appendUnit:convertTo }}
+    </strong>
+  </p>
+</div>

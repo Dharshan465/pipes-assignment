@@ -1,0 +1,41 @@
+.card {
+  padding: 20px;
+  margin: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  max-width: 450px;
+  display: inline-block;
+  vertical-align: top;
+  text-align: left;
+}
+.card h3 { color: #0056b3; margin-top: 0; text-align: center; }
+.card label { display: block; margin-bottom: 8px; font-weight: bold; }
+.card select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 1em;
+}
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.grades-table th, .grades-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+.grades-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  color: #333;
+}
+.grades-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+.grades-table td:first-child { text-align: left; }
